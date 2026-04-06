@@ -4,29 +4,30 @@
 
 **Configuracion:**
 - VUs Maximos: 120
-- Duracion: 1m30s
+- Duracion: 1m33.9s
 - Estrategia: Spike test (rampa rapida)
-- Total de peticiones: 7098
-- Iteraciones completadas: 7098
+- Total de peticiones: 7136
+- Iteraciones completadas: 7136
 
 ## Analisis de Thresholds
 
-El p95 de http_req_duration alcanza 571.98ms, superando el umbral tipico de 500ms establecido en pruebas anteriores. La tasa de http_req_failed es 0.02% (2 de 7098 requests), cumpliendo ampliamente el limite de menos del 1%. Los checks fueron exitosos al 99.97% (14192 de 14196), registrando solo 4 fallos totales.
+Ambos thresholds PASARON exitosamente. El p95 de http_req_duration registro 564.7ms, cumpliendo ampliamente con el umbral de p(95)<1500ms. La tasa de http_req_failed alcanzo 0.07% (5 de 7136 requests), manteniendose por debajo del limite de rate<0.05 (5%). Los checks fueron exitosos al 99.92% (14262 de 14272), con 10 fallos totales distribuidos entre verificaciones de status 200 y validacion de contenido JSON.
 
 ## Metricas Clave
 
-El sistema genero 77.88 peticiones por segundo bajo el spike de 120 VUs, con una duracion promedio de iteracion de 1.21s. La latencia promedio fue de 204.12ms, con mediana de 105.7ms, indicando que la mayoria de las peticiones fueron rapidas. El p95 de 571.98ms revela que el 5% mas lento experimento degradacion moderada, mientras que el maximo de 4.39s confirma picos puntuales de saturacion durante el spike maximo.
+El sistema proceso 76.03 peticiones por segundo bajo el spike de 120 VUs, con una duracion promedio de iteracion de 1.21s. La latencia promedio fue de 206.07ms con mediana de 102.32ms, confirmando que la mayoria de las peticiones fueron rapidas. El p95 de 564.7ms y p90 de 419.46ms muestran comportamiento estable en percentiles altos. El maximo de 8.2s en http_req_duration indica picos puntuales de saturacion durante el spike, probablemente en la transicion hacia los 120 VUs.
 
 ## Conclusion de Estabilidad
 
-El sistema demostro estabilidad aceptable bajo un spike agresivo de 120 usuarios virtuales concurrentes durante 1m30s. Con solo 2 fallos de conexion y una tasa de error del 0.02%, httpbin.org mantuvo su disponibilidad bajo estres extremo. Aunque la latencia p95 excede ligeramente los 500ms ideales, el comportamiento general indica que la API publica soporta picos subitos sin colapsar, con degradacion controlada en los percentiles altos.
+El sistema demostro excelente estabilidad bajo un spike agresivo de 120 usuarios virtuales concurrentes. Con una tasa de error de solo 0.07% (5 fallos de 7136 requests) y checks exitosos al 99.92%, httpbin.org manejo el pico de carga sin degradacion significativa. La latencia p95 de 564.7ms esta muy por debajo del umbral de 1500ms, confirmando que el servicio puede absorber picos subitos manteniendo tiempos de respuesta aceptables. El test valida que la API publica soporta escalamientos rapidos de carga con resiliencia adecuada.
 
 ---
 
 **Metricas Detalladas:**
-- RPS: 77.88/s
-- http_req_duration (avg): 204.12ms
-- http_req_duration (p95): 571.98ms
-- http_req_duration (max): 4.39s
-- http_req_failed: 0.02%
-- Checks exitosos: 99.97%
+- RPS: 76.03/s
+- http_req_duration (avg): 206.07ms
+- http_req_duration (p95): 564.7ms
+- http_req_duration (max): 8.2s
+- http_req_failed: 0.07%
+- Checks exitosos: 99.92%
+- Thresholds: PASS (2/2)
